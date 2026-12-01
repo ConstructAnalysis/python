@@ -25,8 +25,8 @@ class RabbitMQHandler:
         # === Настройки подключения ===
         self.rabbitmq_host = getenv('RABBITMQ_HOST', 'rabbitmq')
         self.rabbitmq_port = env_int('RABBITMQ_PORT', 5672)
-        self.rabbitmq_user = getenv('RABBITMQ_USERNAME', 'guest')
-        self.rabbitmq_password = getenv('RABBITMQ_PASSWORD', 'guest')
+        self.rabbitmq_user = getenv('RABBITMQ_USER', 'guest')
+        self.rabbitmq_password = getenv('RABBITMQ_PASS', 'guest')
         self.rabbitmq_vhost = getenv('RABBITMQ_VHOST', '/')
 
         # Автоматически включаем SSL
