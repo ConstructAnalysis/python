@@ -47,15 +47,19 @@ def test_connect_declares_exchanges_and_queues(mocker):
     assert "marketing.exchange" in exchanges
     assert "results.exchange" in exchanges
 
+    # ТЕПЕРЬ ОЖИДАЕМ 4 ОЧЕРЕДИ, включая results.queue
     declared = {c.kwargs["queue"] for c in ch.queue_declare.call_args_list}
-    assert declared == {"train_queue", "predict_queue", "analysis_queue"}
+    assert declared == {"train_queue", "predict_queue", "analysis_queue", "results.queue"}
 
+    # Проверяем биндинги (добавились биндинги для results.queue)
     bound = {(c.kwargs["queue"], c.kwargs["routing_key"])
              for c in ch.queue_bind.call_args_list}
     assert bound == {
         ("train_queue", "train.key"),
         ("predict_queue", "predict.key"),
         ("analysis_queue", "analysis.key"),
+        ("results.queue", "analysis.result.key"),
+        ("results.queue", "predict.result.key"),
     }
 
 
